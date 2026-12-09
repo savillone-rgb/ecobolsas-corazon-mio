@@ -27,6 +27,9 @@ const TABS = [
 ];
 
 export default function App() {
+  const isClientOnly =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('modo') === 'cliente';
   const [activeTab, setActiveTab] = useState('portal');
   const [pricing, setPricing] = useState(loadPricing);
   const [orders, setOrders] = useState(loadOrders);
@@ -120,47 +123,49 @@ export default function App() {
           </div>
         </div>
 
-        {/* Navegación principal */}
-        <nav className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 pb-2">
-          {TABS.map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
-                  isActive
-                    ? 'bg-[#3b5238] text-white shadow-sm'
-                    : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
-                }`}
-              >
-                <Icon className="h-4 w-4" />
-                {tab.label}
-                {tab.id === 'panel' && (
-                  <span
-                    className={`rounded-full px-1.5 py-0.5 text-[11px] ${
-                      isActive
-                        ? 'bg-white/20 text-white'
-                        : 'bg-stone-200 text-stone-700'
-                    }`}
-                  >
-                    {orders.length}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </nav>
+        {/* Navegación principal (oculta en ?modo=cliente) */}
+        {!isClientOnly && (
+          <nav className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 pb-2">
+            {TABS.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                    isActive
+                      ? 'bg-[#3b5238] text-white shadow-sm'
+                      : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  {tab.label}
+                  {tab.id === 'panel' && (
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[11px] ${
+                        isActive
+                          ? 'bg-white/20 text-white'
+                          : 'bg-stone-200 text-stone-700'
+                      }`}
+                    >
+                      {orders.length}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+        )}
       </header>
 
       {/* Contenido principal */}
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
-        {activeTab === 'portal' && (
+        {(isClientOnly || activeTab === 'portal') && (
           <PortalClientes pricing={pricing} onSaveOrder={handleSaveOrder} />
         )}
-        {activeTab === 'panel' && (
+        {!isClientOnly && activeTab === 'panel' && (
           <PanelInterno
             orders={orders}
             pricing={pricing}
@@ -170,7 +175,7 @@ export default function App() {
             onImportOrders={handleImportOrders}
           />
         )}
-        {activeTab === 'config' && (
+        {!isClientOnly && activeTab === 'config' && (
           <ConfigPrecios pricing={pricing} onSavePricing={handleSavePricing} />
         )}
       </main>
