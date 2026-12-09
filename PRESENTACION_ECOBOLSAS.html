@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación UTN — Ecobolsas Corazón Mío</title>
+  <style>
+    :root {
+      --moss: #3B5238;
+      --moss-dark: #2A3C28;
+      --moss-light: #E8EFE7;
+      --earth: #7B5334;
+      --earth-light: #F3ECE5;
+      --cream: #FAF8F5;
+      --ink: #1A1A18;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .deck {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 3.5rem;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1040px;
+      background: #ffffff;
+      border: 1px solid #e5e0d8;
+      border-radius: 24px;
+      padding: 3rem 3.5rem;
+      box-shadow: 0 20px 50px rgba(42, 60, 40, 0.08);
+      animation: fadeIn 0.25s ease;
+    }
+    .slide.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tag {
+      display: inline-block;
+      background: var(--moss-light);
+      color: var(--moss-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 2.6rem;
+      color: var(--moss-dark);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-family: Georgia, serif;
+      font-size: 2rem;
+      color: var(--moss-dark);
+      margin-bottom: 1.25rem;
+    }
+    p.lead {
+      font-size: 1.15rem;
+      color: #4a4a45;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .card {
+      background: var(--cream);
+      border: 1px solid #e6e1d8;
+      border-radius: 16px;
+      padding: 1.25rem 1.4rem;
+    }
+    .card.accent {
+      background: var(--moss-light);
+      border-color: #c5d6c2;
+    }
+    .card.earth {
+      background: var(--earth-light);
+      border-color: #dfd0c2;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      color: var(--moss-dark);
+      margin-bottom: 0.5rem;
+    }
+    .card.earth h3 { color: var(--earth); }
+    .card p, .card li {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #3a3a35;
+    }
+    ul { padding-left: 1.15rem; }
+    li { margin-bottom: 0.4rem; }
+    .hero-row {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .hero-logo {
+      width: 110px;
+      height: 110px;
+      border-radius: 20px;
+      border: 1px solid #e5e0d8;
+      background: var(--cream);
+      padding: 0.6rem;
+      object-fit: contain;
+    }
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 2.5rem;
+      background: #ffffff;
+      border-top: 1px solid #e5e0d8;
+      font-size: 0.85rem;
+      color: #5c5c55;
+    }
+    .controls { display: flex; gap: 0.5rem; align-items: center; }
+    button {
+      background: var(--moss);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.45rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--moss-dark); }
+    button.secondary {
+      background: var(--cream);
+      color: var(--ink);
+      border: 1px solid #d6d0c4;
+    }
+    .badge-num {
+      display: inline-block;
+      background: var(--earth);
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 24px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-right: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <!-- Slide 1 -->
+    <section class="slide active">
+      <div class="hero-row">
+        <img src="public/logo.svg" alt="Logo Ecobolsas Corazón Mío" class="hero-logo" />
+        <div>
+          <span class="tag">UTN · Diplomatura en IA · Propuesta 2</span>
+          <h1>Ecobolsas Corazón Mío</h1>
+          <p class="lead">
+            <strong>Studio de Pedidos, Cotizador Inteligente &amp; Gestión de Taller</strong><br/>
+            De un emprendimiento artesanal con atención 100% manual a una solución digital segura, usable y con valor real.
+          </p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card accent">
+          <h3>Hilo conductor</h3>
+          <p>Continuidad directa del Módulo 1 (Biblia de Marca, logo y video institucional).</p>
+        </div>
+        <div class="card earth">
+          <h3>Hecha con Antigravity</h3>
+          <p>Desarrollo agéntico completo sobre el repositorio real del emprendimiento.</p>
+        </div>
+        <div class="card">
+          <h3>Presentación</h3>
+          <p>Sergio Villone · Co-diseñada y validada en vivo con Marina Dayenoff.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <span class="tag">1 · El Problema Real</span>
+      <h2>¿Qué necesitaba resolver Ecobolsas Corazón Mío?</h2>
+      <p class="lead">
+        Con 12 años en Río Cuarto haciendo bolsas de friselina gruesa en serigrafía y productos escolares, toda la operación pasaba manualmente por WhatsApp entre Marina y Adri ("la multi").
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Dolor comercial (Escuelas)</h3>
+          <ul>
+            <li>Consultas incompletas: faltan medidas, colores de manija, tinta o fecha de acto.</li>
+            <li>Pedidos mixtos complejos (distintos tamaños y colores en un mismo colegio).</li>
+            <li>Demoras para pasar presupuestos orientativos.</li>
+          </ul>
+        </div>
+        <div class="card earth">
+          <h3>Dolor operativo (Taller)</h3>
+          <ul>
+            <li>Falta de seguimiento unificado entre corte, estampado, costura y gráfica.</li>
+            <li>Cálculo manual de rinde por rollo de friselina.</li>
+            <li>Sin vista rápida de costos reales, comisiones y ganancia neta por pedido.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <span class="tag">2 · Elección Estratégica</span>
+      <h2>¿Por qué elegimos Antigravity?</h2>
+      <div class="grid-2">
+        <div class="card accent">
+          <h3>Ventajas frente a No-Code o Chat suelto</h3>
+          <ul>
+            <li><strong>Single Source of Truth:</strong> Leyó directo la <em>Biblia de Marca</em> y los logos del Módulo 1.</li>
+            <li><strong>Control total de arquitectura:</strong> Permitió separar Frontend (React) de Backend Proxy (Node/Express) por seguridad.</li>
+            <li><strong>Verificación agéntica:</strong> Compiló, corrió tests automatizados y probó la app en navegador real.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>¿Por qué NO un constructor estático simple?</h3>
+          <ul>
+            <li>Las apps estáticas con IA suelen exponer la API Key en el HTML/JS compilado.</li>
+            <li>No soportan lógica compleja de negocio artesanal (rinde por rollo, etapas duales, rentabilidad).</li>
+            <li>Antigravity nos dio código propio, auditable y escalable.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <span class="tag">3 · Proceso de Producción (Co-diseño real)</span>
+      <h2>De la primera versión al feedback manuscrito de Marina</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3><span class="badge-num">1</span>MVP Inicial</h3>
+          <p>Cotizador con IA híbrida, previsualizador vertical y tablero simple de pedidos.</p>
+        </div>
+        <div class="card earth">
+          <h3><span class="badge-num">2</span>Prueba real de Marina</h3>
+          <p>Marina usó la app y anotó 4 hojas de ajustes reales del taller: bolsas <strong>apaisadas</strong>, mínimo 30 u., 11 colores + multicolor, manijas/estampa separadas, rinde por rollo y planilla económica.</p>
+        </div>
+        <div class="card accent">
+          <h3><span class="badge-num">3</span>Iteración con Antigravity</h3>
+          <p>En una sesión agéntica se integraron todas sus reglas, etapas duales (bolsas vs gráfica), bitácora y calendario de recordatorios.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <span class="tag">4 · Arquitectura &amp; Seguridad (Enfoque clave)</span>
+      <h2>IA Híbrida + Cero Secretos Expuestos</h2>
+      <div class="grid-2">
+        <div class="card accent">
+          <h3>IA Híbrida Resiliente</h3>
+          <ul>
+            <li><strong>Modo Gemini API:</strong> <code>@google/genai</code> (<code>gemini-3.5-flash-lite</code>) vía backend proxy.</li>
+            <li><strong>Motor local de respaldo:</strong> Si no hay API Key o falla la cuota, interpreta pedidos multi-variante y redacta mensajes sin frenar la app.</li>
+            <li>Validación estricta de entrada y salida JSON con <code>zod</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Blindaje de Seguridad</h3>
+          <ul>
+            <li><strong>Cero claves en HTML/JS/localStorage:</strong> Test automatizado que escanea <code>dist/</code>.</li>
+            <li><strong>Cabeceras HTTP:</strong> CSP, <code>X-Frame-Options: DENY</code>, <code>nosniff</code> y Rate Limit (30 req/min).</li>
+            <li><strong>Subida segura de escudos:</strong> Solo PNG/JPG/WEBP decodificables (bloquea SVG para evitar XSS).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <span class="tag">5 · Solución Usable</span>
+      <h2>Los 3 Módulos de la Aplicación</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Portal Escuelas</h3>
+          <p>Asistente IA en texto libre, configurador multi-color/tamaño, vista previa apaisada o tipo mochila, y cierre directo a WhatsApp.</p>
+        </div>
+        <div class="card accent">
+          <h3>2. Panel Marina &amp; Adri</h3>
+          <p>Etapas duales (Bolsas / Gráfica), rinde en rollos y tiras, bitácora de taller, planilla económica neta, calendario y redactor WhatsApp.</p>
+        </div>
+        <div class="card earth">
+          <h3>3. Tarifas &amp; Seguridad</h3>
+          <p>Precios de venta e insumos 100% editables y monitor en vivo de estado de IA y controles de seguridad.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <span class="tag">6 · Demo en Vivo</span>
+      <h2>Pasamos a probar la app funcionando</h2>
+      <p class="lead">
+        Vamos a ver en vivo en <code>http://localhost:3000</code>:
+      </p>
+      <div class="grid-2">
+        <div class="card accent">
+          <h3>Flujo Comercial</h3>
+          <p>Interpretación con IA de un pedido complejo (<em>Jardín Tallerato</em>), vista apaisada y envío a WhatsApp.</p>
+        </div>
+        <div class="card earth">
+          <h3>Flujo Interno &amp; Seguridad</h3>
+          <p>Etapas de taller, planilla económica de Marina, redactor IA y verificación de cero claves expuestas.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-bar">
+    <span><strong>Ecobolsas Corazón Mío</strong> · "Una marca con propósito" · UTN IA</span>
+    <div class="controls">
+      <button type="button" class="secondary" onclick="prevSlide()">← Anterior</button>
+      <span id="counter">1 / 7</span>
+      <button type="button" onclick="nextSlide()">Siguiente →</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+    function show(idx) {
+      slides[current].classList.remove('active');
+      current = (idx + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      document.getElementById('counter').textContent = (current + 1) + ' / ' + slides.length;
+    }
+    function nextSlide() { show(current + 1); }
+    function prevSlide() { show(current - 1); }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+  </script>
+</body>
+</html>
